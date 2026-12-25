@@ -1,0 +1,169 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  EDITOR
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+  role     Role   @default(EDITOR)
+
+  // Two-factor sign-in. The secret is encrypted, recovery codes are hashed.
+  totpSecret    String?
+  totpLastStep  Int      @default(0)
+  recoveryCodes String[] @default([])
+
+  @@map("users")
+}
+
+model Blog {
+  id         Int       @id @default(autoincrement())
+  title      String
+  slug       String    @unique
+  excerpt    String?
+  contentUrl String?
+  imageUrl   String?
+  published  Boolean   @default(false)
+  // A published article stays hidden until this moment.
+  publishAt  DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@map("blogs")
+}
+
+model Project {
+  id Int @id @default(autoincrement())
+
+  // Basic Information
+  title    String
+  slug     String  @unique
+  imageUrl String?
+
+  // Client Information
+  client         String?
+  year           Int?
+  type           String?
+  clientLocation String?
+  link           String?
+  category       String?
+
+  // Device
+  devices String[] @default([])
+
+  // Project Details
+  projectDetails         String?
+  projectDetailsImageUrl String?
+
+  // Our Responsibility
+  ourResponsibility         String?
+  ourResponsibilityImageUrl String?
+
+  // Project Responsibilities
+  responsibilities String[] @default([])
+
+  // Technology Stack
+  technologies Json?
+
+  // Gallery. The single column holds the first image for older readers.
+  galleryImageUrl  String?
+  galleryImageUrls String[] @default([])
+
+  // Listing: featured first, then position, then newest
+  published Boolean @default(true)
+  featured  Boolean @default(false)
+  position  Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model TechnologyIcons {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  iconUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("technologiesicons")
+}
+
+model ContactMessage {
+  id Int @id @default(autoincrement())
+
+  name    String
+  email   String
+  phone   String?
+  subject String?
+  message String
+
+  status MessageStatus @default(NEW)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("contact_messages")
+}
+
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  // Kept as text, so the entry survives when the account is deleted.
+  username  String
+  action    String
+  kind      String?
+  title     String?
+  createdAt DateTime @default(now())
+
+  @@map("activity_logs")
+}
+
+model TrashItem {
+  id        Int      @id @default(autoincrement())
+  kind      String
+  title     String
+  data      Json
+  deletedBy String
+  deletedAt DateTime @default(now())
+
+  @@map("trash_items")
+}
+
+model LoginAttempt {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz(3)
+
+  @@map("login_attempts")
+}
+
+model PageView {
+  path  String
+  day   DateTime @db.Date
+  count Int      @default(0)
+
+  @@id([path, day])
+  @@map("page_views")
+}

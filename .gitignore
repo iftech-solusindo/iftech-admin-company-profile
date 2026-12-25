@@ -1,0 +1,71 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files
+.env*
+
+# npm run backup
+/backups/
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# generated prisma
+/src/generated/prisma
+
+# AI / Agent tools
+/.agents/
+/.claude/
+/.windsurf/
+/.impeccable/
+/.cursor/
+/.codex/
+/.gemini/
+/.github/skills/
+/.github/copilot-instructions.md
+/graphify-out/
+/skills-lock.json
+.mcp.json
+.cursorrules
+.windsurfrules
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+SKILL.md
+# written by impeccable
+/PRODUCT.md
+/DESIGN.md
